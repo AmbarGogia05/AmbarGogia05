@@ -29,32 +29,24 @@ ML_WORK = [
     ("irc", "Thermal IR colorization", "Bharatiya Antariksh Hackathon",
      "2x super-resolution and thermal-to-RGB colorization of satellite imagery, tuned against hallucinated detail.",
      "superres", "https://github.com/AmbarGogia05/IR_Colorization_BAH2026"),
-    ("sre", "Sparse retrieval engine", "Information retrieval",
-     "BM25 and custom scorers from scratch, tuned on an nDCG@10 leaderboard.",
-     "sparse", "https://github.com/AmbarGogia05/Sparse-Retrieval-Engine"),
 ]
 
 SYSTEMS = [
     ("pg", "provgraph", "pre-release",
      "Keeps the reasoning behind research done with an AI agent, so you can later ask why a choice was made or what is still open.",
      None, None),
+    ("sre", "Sparse retrieval engine", "Python · C++ · search",
+     "BM25 and custom scorers from scratch, tuned on an nDCG@10 leaderboard.",
+     "sparse", "https://github.com/AmbarGogia05/Sparse-Retrieval-Engine"),
     ("qe", "Out-of-core query engine", "Rust · databases",
      "TPC-H on a 64 MB memory budget with external sort and a buffer pool. 2nd in class on disk and CPU.",
      "frames", "https://github.com/AmbarGogia05/Query-Execution-Engine"),
     ("ooo", "Out-of-order CPU simulator", "C++ · architecture",
      "Tomasulo pipeline with register renaming, a reorder buffer and precise exceptions.",
      "pipeline", "https://github.com/AmbarGogia05/Out-Of-Order-Processor-Simulator"),
-]
-
-HACKATHONS = [
-    ("Anthropic Hackathon", "track winner"),
-    ("DevClub DSoC", "best backend"),
-    ("Bharatiya Antariksh Hackathon", "2026"),
-    ("Flipkart Gridlock", "traffic"),
-]
-HONORS = [
-    ("JEE Advanced", "AIR 82"),
-    ("INChO 2024", "gold, top 35"),
+    ("vs", "Vyapar Sathi", "Anthropic Hackathon · track winner",
+     "Helps small Indian businesses find the licences, costs and government schemes that apply to them, in Hindi and English.",
+     None, "https://github.com/AmbarGogia05/AnthropicHackathon"),
 ]
 
 STACK = [("Languages", "Python · C++ · Rust · C · SQL · TypeScript · Verilog"),
@@ -255,13 +247,6 @@ def listcard(fname, heading, items):
         body += text(w - 22, y + 21, r, "ink3", "mono", 11.5, anchor="end")
     return body, h
 
-def recognition():
-    b1, h1 = listcard("", "Hackathons", HACKATHONS)
-    b2, h2 = listcard("", "Honors", HONORS)
-    h = max(h1, h2)
-    write("hackathons.svg", svg(HALF, h, b1, "Hackathons: " + "; ".join(f"{t}, {r}" for t, r in HACKATHONS)))
-    write("honors.svg", svg(HALF, h, b2, "Honors: " + "; ".join(f"{t}, {r}" for t, r in HONORS)))
-
 def stack():
     h = 40 + len(STACK) * 28 + 10
     body = ""
@@ -278,12 +263,10 @@ def readme():
     for _, t, m, a, _, l in ML_WORK:
         head = f"[**{t}**]({l})" if l else f"**{t}**"
         md += [f"{head} · <sub>{m}</sub>  ", a, ""]
-    md += ["### Built from scratch", ""]
+    md += ["### Things I've built", ""]
     for _, t, m, a, _, l in SYSTEMS:
         head = f"[**{t}**]({l})" if l else f"**{t}**"
         md += [f"{head} · <sub>{m}</sub>  ", a, ""]
-    md += ["### Hackathons", "", " · ".join(f"**{t}** {r}" for t, r in HACKATHONS), ""]
-    md += ["### Honors", "", " · ".join(f"**{t}** {r}" for t, r in HONORS), ""]
     md += ["### Stack", ""] + [f"<sub>{k.upper()}</sub> {v}  " for k, v in STACK] + [""]
     md += ["---", "", " · ".join(f"[{l}]({u})" for l, u in LINKS), ""]
     with open(os.path.join(ROOT, "README.md"), "w") as fh:

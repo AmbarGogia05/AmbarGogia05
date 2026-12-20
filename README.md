@@ -15,13 +15,13 @@ A CenterNet-style detector for blood-cell microscopy, taken to on-device inferen
 [**Thermal IR colorization**](https://github.com/AmbarGogia05/IR_Colorization_BAH2026) · <sub>Bharatiya Antariksh Hackathon</sub>  
 2x super-resolution and thermal-to-RGB colorization of satellite imagery, tuned against hallucinated detail.
 
-[**Sparse retrieval engine**](https://github.com/AmbarGogia05/Sparse-Retrieval-Engine) · <sub>Information retrieval</sub>  
-BM25 and custom scorers from scratch, tuned on an nDCG@10 leaderboard.
-
-### Built from scratch
+### Things I've built
 
 **provgraph** · <sub>pre-release</sub>  
 Keeps the reasoning behind research done with an AI agent, so you can later ask why a choice was made or what is still open.
+
+[**Sparse retrieval engine**](https://github.com/AmbarGogia05/Sparse-Retrieval-Engine) · <sub>Python · C++ · search</sub>  
+BM25 and custom scorers from scratch, tuned on an nDCG@10 leaderboard.
 
 [**Out-of-core query engine**](https://github.com/AmbarGogia05/Query-Execution-Engine) · <sub>Rust · databases</sub>  
 TPC-H on a 64 MB memory budget with external sort and a buffer pool. 2nd in class on disk and CPU.
@@ -29,13 +29,8 @@ TPC-H on a 64 MB memory budget with external sort and a buffer pool. 2nd in clas
 [**Out-of-order CPU simulator**](https://github.com/AmbarGogia05/Out-Of-Order-Processor-Simulator) · <sub>C++ · architecture</sub>  
 Tomasulo pipeline with register renaming, a reorder buffer and precise exceptions.
 
-### Hackathons
-
-**Anthropic Hackathon** track winner · **DevClub DSoC** best backend · **Bharatiya Antariksh Hackathon** 2026 · **Flipkart Gridlock** traffic
-
-### Honors
-
-**JEE Advanced** AIR 82 · **INChO 2024** gold, top 35
+[**Vyapar Sathi**](https://github.com/AmbarGogia05/AnthropicHackathon) · <sub>Anthropic Hackathon · track winner</sub>  
+Helps small Indian businesses find the licences, costs and government schemes that apply to them, in Hindi and English.
 
 ### Stack
 
