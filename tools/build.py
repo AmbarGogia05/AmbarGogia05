@@ -11,47 +11,36 @@ ASSETS = os.path.join(ROOT, "assets")
 W, HALF = 840, 412
 
 # ---------------- CONTENT ----------------
+# Same words and order as ambargogia.me.
 NAME = "Ambar Gogia"
-TAGLINE = "Machine learning for speech, retrieval and vision, with a bias toward models that run fast on small hardware."
-WHERE = "COMPUTER SCIENCE · IIT DELHI"
+INTRO = ("I work on machine learning for **speech**, **retrieval** and **vision**, "
+         "and I care about making models run fast on small hardware.")
 NOW = "Researching query-adaptive sparse neural retrieval."
 LINKS = [("ambargogia.me", "https://ambargogia.me"),
          ("LinkedIn", "https://www.linkedin.com/in/ambargogia/")]
+GH = "https://github.com/AmbarGogia05/"
 
-# (file, title, meta, abstract, figure, link or None)
-ML_WORK = [
-    ("s2st", "Streaming Hindi-to-English speech translation", "Team project · 2026",
-     "Real-time speech-to-speech translation. I built the synthetic disfluent Hindi training data: fillers, repetitions and self-corrections.",
-     "wave", None),
-    ("edge", "Real-time detection on edge hardware", "SBILab, IIIT Delhi",
-     "A CenterNet-style detector for blood-cell microscopy, taken to on-device inference with graph surgery, batch-norm fusion and INT8 TensorRT.",
-     "boxes", None),
-    ("irc", "Thermal IR colorization", "Bharatiya Antariksh Hackathon",
-     "2x super-resolution and thermal-to-RGB colorization of satellite imagery, tuned against hallucinated detail.",
-     "superres", "https://github.com/AmbarGogia05/IR_Colorization_BAH2026"),
+# (title, label, text, link or None)
+WORK = [
+    ("Streaming Hindi-to-English speech translation", "Team project · 2026",
+     "Real-time speech-to-speech translation. I built the synthetic disfluent Hindi training data, with fillers, "
+     "repetitions and self-corrections, so the model handles speech the way people actually talk.", None),
+    ("Real-time detection on edge hardware", "SBILab, IIIT Delhi",
+     "A CenterNet-style detector for blood-cell microscopy, taken from training to on-device inference through "
+     "graph surgery, batch-norm fusion and INT8 quantization in TensorRT.", None),
 ]
-
-SYSTEMS = [
-    ("pg", "provgraph", "pre-release",
-     "Keeps the reasoning behind research done with an AI agent, so you can later ask why a choice was made or what is still open.",
-     None, None),
-    ("sre", "Sparse retrieval engine", "Python · C++ · search",
-     "BM25 and custom scorers from scratch, tuned on an nDCG@10 leaderboard.",
-     "sparse", "https://github.com/AmbarGogia05/Sparse-Retrieval-Engine"),
-    ("qe", "Out-of-core query engine", "Rust · databases",
-     "TPC-H on a 64 MB memory budget with external sort and a buffer pool. 2nd in class on disk and CPU.",
-     "frames", "https://github.com/AmbarGogia05/Query-Execution-Engine"),
-    ("ooo", "Out-of-order CPU simulator", "C++ · architecture",
-     "Tomasulo pipeline with register renaming, a reorder buffer and precise exceptions.",
-     "pipeline", "https://github.com/AmbarGogia05/Out-Of-Order-Processor-Simulator"),
-    ("vs", "Vyapar Sathi", "Anthropic Hackathon · track winner",
-     "Helps small Indian businesses find the licences, costs and government schemes that apply to them, in Hindi and English.",
-     None, "https://github.com/AmbarGogia05/AnthropicHackathon"),
+PROJECTS = [
+    ("provgraph", "pre-release",
+     "Keeps the reasoning behind research done with an AI agent, so you can later ask why a choice was made or what is still open.", None),
+    ("Out-of-core query engine", "Rust",
+     "TPC-H on a 64 MB memory budget with external sort and a buffer pool. 2nd in class on disk and CPU.", GH + "Query-Execution-Engine"),
+    ("Thermal IR colorization", "PyTorch",
+     "2× super-resolution and thermal-to-RGB colorization of satellite imagery, tuned against hallucinated detail.", GH + "IR_Colorization_BAH2026"),
+    ("Sparse retrieval engine", "Python",
+     "BM25 and custom scorers from scratch, tuned on an nDCG@10 leaderboard.", GH + "Sparse-Retrieval-Engine"),
+    ("Out-of-order CPU simulator", "C++",
+     "Tomasulo pipeline with register renaming, a reorder buffer and precise exceptions.", GH + "Out-Of-Order-Processor-Simulator"),
 ]
-
-STACK = [("Languages", "Python · C++ · Rust · C · SQL · TypeScript · Verilog"),
-         ("ML", "PyTorch · TensorRT"),
-         ("Tools", "Linux · Git")]
 # -----------------------------------------
 
 SERIF = "'Source Serif 4','Source Serif Pro',Charter,Georgia,'Times New Roman',serif"
@@ -150,66 +139,6 @@ def contour_fig(x0, y0, w, h):
             f'<mask id="mx"><rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="url(#fx)"/></mask>')
     return f'<defs>{mask}</defs><g mask="url(#mx)"><g mask="url(#my)">' + "".join(out) + "</g></g>"
 
-# ---------- small figures for each card ----------
-def fig(kind, x, y, w, h):
-    rnd = random.Random(kind)
-    o = []
-    if kind == "wave":
-        n = 64; bw = w / n
-        for i in range(n):
-            amp = (0.25 + 0.75 * abs(math.sin(i * 0.23) * math.cos(i * 0.07))) * (0.6 + 0.4 * rnd.random())
-            bh = max(2, amp * h)
-            hot = 18 <= i <= 23 or 41 <= i <= 44
-            o.append(f'<rect class="{"blue" if hot else "g3"}" x="{x+i*bw:.1f}" y="{y+(h-bh)/2:.1f}" width="{bw*0.55:.1f}" height="{bh:.1f}"/>')
-    elif kind == "boxes":
-        for cx, cy, r in ((0.12, 0.5, 13), (0.3, 0.38, 9), (0.47, 0.6, 15), (0.66, 0.42, 11), (0.84, 0.55, 14)):
-            X, Y = x + cx * w, y + cy * h
-            o.append(f'<circle class="g2" cx="{X:.1f}" cy="{Y:.1f}" r="{r}"/>')
-            s = r * 1.25; l = 5
-            p = (f"M{X-s} {Y-s+l}V{Y-s}H{X-s+l}M{X+s-l} {Y-s}H{X+s}V{Y-s+l}"
-                 f"M{X+s} {Y+s-l}V{Y+s}H{X+s-l}M{X-s+l} {Y+s}H{X-s}V{Y+s-l}")
-            o.append(f'<path class="sblue" fill="none" stroke-width="1.3" d="{p}"/>')
-    elif kind == "superres":
-        g = ["g1", "g2", "g3", "g4"]
-        half = w / 2 - 6
-        c = 12
-        for i in range(int(half // c)):
-            for j in range(int(h // c)):
-                v = (math.sin(i * 0.5) + math.cos(j * 0.7 + i * 0.2) + 2) / 4
-                o.append(f'<rect class="{g[min(3,int(v*4))]}" x="{x+i*c}" y="{y+j*c}" width="{c}" height="{c}"/>')
-        c2 = 6; x2 = x + half + 12
-        for i in range(int(half // c2)):
-            for j in range(int(h // c2)):
-                I, J = i * c2 / c, j * c2 / c
-                v = (math.sin(I * 0.5) + math.cos(J * 0.7 + I * 0.2) + 2) / 4
-                cls = "blue" if v > 0.82 else ("wash" if v > 0.62 else g[min(3, int(v * 4))])
-                o.append(f'<rect class="{cls}" x="{x2+i*c2}" y="{y+j*c2}" width="{c2}" height="{c2}"/>')
-        o.append(f'<path class="sblue" fill="none" stroke-width="1.2" d="M{x+half+1} {y+h/2}h9m-3 -3l3 3l-3 3"/>')
-    elif kind == "sparse":
-        n = 72; bw = w / n
-        o.append(f'<path class="rule" d="M{x} {y+h-0.5}H{x+w}" stroke-width="1"/>')
-        for i in range(n):
-            if rnd.random() < 0.12:
-                bh = h * (0.3 + 0.7 * rnd.random())
-                o.append(f'<rect class="blue" x="{x+i*bw:.1f}" y="{y+h-bh:.1f}" width="{bw*0.6:.1f}" height="{bh:.1f}"/>')
-            else:
-                o.append(f'<rect class="g2" x="{x+i*bw:.1f}" y="{y+h-2:.1f}" width="{bw*0.6:.1f}" height="2"/>')
-    elif kind == "frames":
-        n = 16; c = (w - (n - 1) * 4) / n
-        for i in range(n):
-            cls = "blue" if i in (3, 4, 9) else ("g3" if rnd.random() < 0.55 else "g1")
-            o.append(f'<rect class="{cls}" x="{x+i*(c+4):.1f}" y="{y+8}" width="{c:.1f}" height="{h-16}"/>')
-    elif kind == "pipeline":
-        stages = ["IF", "ID", "IS", "EX", "WB"]
-        cw = w / 9; rh = h / 4
-        for r in range(4):
-            for s, name in enumerate(stages):
-                X = x + (r + s) * cw if r < 2 else x + (r + s + (1 if s > 2 and r == 2 else 0)) * cw
-                cls = "blue" if name == "EX" else "g2"
-                o.append(f'<rect class="{cls}" x="{X+1:.1f}" y="{y+r*rh+1:.1f}" width="{cw-2:.1f}" height="{rh-3:.1f}"/>')
-    return "".join(o)
-
-# ---------- cards ----------
 def hero():
     # Only the name and the plot live in the image, so the text below stays readable on phones.
     h = 200
@@ -218,57 +147,21 @@ def hero():
     body += text(4, 160, NAME, "ink", "serif", 64, 600, ls=-1)
     write("hero.svg", svg(W, h, body, NAME))
 
-def section(fname, s):
-    write(fname, svg(W, 52, f'<path class="blue" d="M28 22h6v6h-6z"/>' + text(44, 30, s, "ink", "serif", 19, 600), s))
-
-def card(fname, title, meta, abstract, kind, link):
-    w, h = HALF, 250
-    body = fig(kind, 22, 22, w - 44, 46)
-    body += f'<path class="rule" d="M22 84H{w-22}" stroke-width="1"/>'
-    t, n = para(22, 112, title, 36, 24, "ink", "serif", 19, 600)
-    body += t
-    y = 112 + (n - 1) * 24 + 22
-    body += text(22, y, meta, "ink3", "mono", 11.5)
-    t, _ = para(22, y + 24, abstract, 54, 19, "ink2", "sans", 13)
-    body += t
-    if link:
-        body += text(w - 22, h - 18, "code ↗", "blue", "mono", 11.5, anchor="end")
-    write(fname + ".svg", svg(w, h, body, f"{title}. {meta}. {abstract}"))
-
-def listcard(fname, heading, items):
-    rh = 32
-    h = 64 + len(items) * rh + 8
-    w = HALF
-    body = text(22, 38, heading, "ink", "serif", 19, 600)
-    for i, (t, r) in enumerate(items):
-        y = 64 + i * rh
-        body += f'<path class="rule" d="M22 {y-0.5}H{w-22}" stroke-width="1"/>'
-        body += text(22, y + 21, t, "ink", "sans", 14, 500)
-        body += text(w - 22, y + 21, r, "ink3", "mono", 11.5, anchor="end")
-    return body, h
-
-def stack():
-    h = 40 + len(STACK) * 28 + 10
-    body = ""
-    for i, (k, v) in enumerate(STACK):
-        y = 44 + i * 28
-        body += label(28, y, k)
-        body += text(150, y + 1, v, "ink", "sans", 14)
-    write("stack.svg", svg(W, h, body, "Stack: " + "; ".join(f"{k}: {v}" for k, v in STACK)))
+def entry(title, tag, body, link):
+    # Labels are code spans: <sub> text hangs below the line on GitHub.
+    head = f"**[{title}]({link})**" if link else f"**{title}**"
+    tag = tag.replace(" ", "\u00a0")  # keep a label on one line on phones
+    return [f"{head} &nbsp;`{tag}`<br>{body}", ""]
 
 def readme():
-    md = [f'<a href="https://ambargogia.me"><img src="assets/hero.svg" width="100%" alt="{esc(NAME)}"></a>', ""]
-    md += [TAGLINE, "", f"**Now** · {NOW}", ""]
-    md += ["### Selected ML work", ""]
-    for _, t, m, a, _, l in ML_WORK:
-        head = f"[**{t}**]({l})" if l else f"**{t}**"
-        md += [f"{head} · <sub>{m}</sub>  ", a, ""]
-    md += ["### Things I've built", ""]
-    for _, t, m, a, _, l in SYSTEMS:
-        head = f"[**{t}**]({l})" if l else f"**{t}**"
-        md += [f"{head} · <sub>{m}</sub>  ", a, ""]
-    md += ["### Stack", ""] + [f"<sub>{k.upper()}</sub> {v}  " for k, v in STACK] + [""]
-    md += ["---", "", " · ".join(f"[{l}]({u})" for l, u in LINKS), ""]
+    md = [f'<a href="https://ambargogia.me"><img src="assets/hero.svg" width="100%" alt="{esc(NAME)}"></a>', "",
+          INTRO, "", " &nbsp;·&nbsp; ".join(f"[{l}]({u})" for l, u in LINKS), "",
+          "### Now", "", NOW, "", "### Selected work", ""]
+    for e in WORK:
+        md += entry(*e)
+    md += ["### Projects", ""]
+    for e in PROJECTS:
+        md += entry(*e)
     with open(os.path.join(ROOT, "README.md"), "w") as fh:
         fh.write("\n".join(md))
 
