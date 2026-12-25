@@ -12,7 +12,7 @@ Researching query-adaptive sparse neural retrieval.
 
 **Streaming Hindi-to-English speech translation** &nbsp;`Team project · 2026`<br>Real-time speech-to-speech translation. I built the synthetic disfluent Hindi training data, with fillers, repetitions and self-corrections, so the model handles speech the way people actually talk.
 
-**Real-time detection on edge hardware** &nbsp;`SBILab, IIIT Delhi`<br>A CenterNet-style detector for blood-cell microscopy, taken from training to on-device inference through graph surgery, batch-norm fusion and INT8 quantization in TensorRT.
+**Real-time detection on edge hardware** &nbsp;`SBILab, IIIT Delhi`<br>A CenterNet-style detector for blood-cell microscopy, taken from training to on-device inference through graph surgery and batch-norm fusion in TensorRT.
 
 ### Projects
 
