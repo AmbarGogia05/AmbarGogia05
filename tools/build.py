@@ -27,7 +27,7 @@ WORK = [
      "repetitions and self-corrections, so the model handles speech the way people actually talk.", None),
     ("Real-time detection on edge hardware", "SBILab, IIIT Delhi",
      "A CenterNet-style detector for blood-cell microscopy, taken from training to on-device inference through "
-     "graph surgery, batch-norm fusion and INT8 quantization in TensorRT.", None),
+     "graph surgery and batch-norm fusion in TensorRT.", None),
 ]
 PROJECTS = [
     ("provgraph", "pre-release",
